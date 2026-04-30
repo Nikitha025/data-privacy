@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salesforce Data Privacy Shield</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Redirect to login if not authenticated
+    fetch('/api/dashboard-data')
+      .then(response => {
+        if (response.status === 401) {
+          window.location.href = '/login';
+        } else {
+          window.location.href = '/';
+        }
+      })
+      .catch(() => {
+        window.location.href = '/login';
+      });
+  </script>
+</head>
+<body>
+  <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+    <div style="text-align: center;">
+      <h2>Redirecting to secure login...</h2>
+      <p>If you're not redirected automatically, <a href="/login">click here</a>.</p>
+    </div>
+  </div>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salesforce Data Privacy Shield</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Salesforce Data Privacy Shield</h1>
+      <p>Protect enterprise CRM data with unified threat detection, prevention workflows, and proactive security controls.</p>
+      <a href="#solution" class="button">Explore the System</a>
+    </div>
+    <div class="hero-panel">
+      <div class="panel-card">
+        <h2>Live Security Score</h2>
+        <p id="riskScore">Risk Level: <span>LOW</span></p>
+        <div class="progress-bar"><div id="riskFill"></div></div>
+      </div>
+      <div class="panel-card status-card">
+        <h2>Recent Event</h2>
+        <p id="statusText">Monitoring normal activity...</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="why" class="info-section">
+      <div class="section-header">
+        <h2>Why Salesforce needs protection</h2>
+        <p>Salesforce stores critical CRM records, financial metrics, IP, and strategic business intelligence. A data breach can expose customer accounts, revenue forecasts, and proprietary roadmaps.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Unauthorized Access</h3>
+          <p>Attackers obtain credentials through phishing, credential stuffing, or OAuth token theft and gain real access to CRM data.</p>
+        </article>
+        <article class="card">
+          <h3>Data Exfiltration</h3>
+          <p>Sensitive information can be stolen through report exports, API queries, bulk data jobs, or misused connected apps.</p>
+        </article>
+        <article class="card">
+          <h3>Permission Abuse</h3>
+          <p>Overly broad access rights and weak controls let attackers move laterally and escalate privileges inside the org.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="attack-flow" class="info-section alternate">
+      <div class="section-header">
+        <h2>Attack Surface & Flow</h2>
+        <p>Salesforce's multi-tenant architecture and integration ecosystem create many entry points for threat actors.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <h4>API Endpoints</h4>
+          <p>REST, SOAP, Bulk, and Metadata APIs provide programmatic access to records and configuration.</p>
+        </div>
+        <div class="step">
+          <h4>Connected Apps</h4>
+          <p>OAuth integrations can create authentication vectors if external services are compromised.</p>
+        </div>
+        <div class="step">
+          <h4>Custom Objects</h4>
+          <p>Custom data models may bypass standard security reviews and expose sensitive business data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="solution" class="info-section">
+      <div class="section-header">
+        <h2>Unified Protection System</h2>
+        <p>Our website presents a feasible security platform combining monitoring, prevention, attack simulation, and privacy controls.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Real-time Monitoring</h3>
+          <p>Track suspicious behavior across reports, API usage, bulk exports, and connected applications.</p>
+        </article>
+        <article class="card">
+          <h3>Automated Prevention</h3>
+          <p>Detect abnormal patterns like sudden bulk export and block the action before data leaves the system.</p>
+        </article>
+        <article class="card">
+          <h3>Attack Simulation</h3>
+          <p>Run realistic threat scenarios to validate controls and identify gaps in data protection workflows.</p>
+        </article>
+        <article class="card">
+          <h3>Privacy Techniques</h3>
+          <p>Enforce MFA, role-based access, least privilege, device checks, and data masking for stronger control.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <div class="demo-header">
+        <h2>Demo: Detect & Block a Risky Export</h2>
+        <p>Simulate an attack and see the platform respond automatically.</p>
+      </div>
+      <div class="demo-panel">
+        <div class="demo-controls">
+          <button id="simulateBtn" class="button secondary">Simulate Export Risk</button>
+          <button id="resetBtn" class="button tertiary">Reset</button>
+        </div>
+        <div class="demo-results">
+          <div class="result-card">
+            <h3>Triggered Action</h3>
+            <p id="actionText">No action taken yet.</p>
+          </div>
+          <div class="result-card">
+            <h3>Protection Rules</h3>
+            <ul>
+              <li>MFA enforcement for admin logins</li>
+              <li>Role-based object access controls</li>
+              <li>Export rate limiting and approval workflows</li>
+              <li>Connected app vetting and OAuth token monitoring</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy-techniques" class="info-section alternate">
+      <div class="section-header">
+        <h2>Data Privacy Techniques</h2>
+        <p>These are the practical controls that help prevent Salesforce-hosted data theft.</p>
+      </div>
+      <div class="privacy-grid">
+        <article class="privacy-card">
+          <h4>Multi-Factor Authentication</h4>
+          <p>Require MFA for all users and especially for access to sensitive applications.</p>
+        </article>
+        <article class="privacy-card">
+          <h4>Least Privilege</h4>
+          <p>Grant only the permissions required for each role and review access regularly.</p>
+        </article>
+        <article class="privacy-card">
+          <h4>Data Masking & Encryption</h4>
+          <p>Protect sensitive fields at rest and in reports so exposed data remains unreadable.</p>
+        </article>
+        <article class="privacy-card">
+          <h4>Behavior Analytics</h4>
+          <p>Detect anomalies such as unusual login locations, export volumes, and API patterns.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Salesforce Data Privacy Shield &mdash; a concept website for secure CRM data protection.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
